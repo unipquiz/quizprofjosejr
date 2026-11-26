@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lex Aurea — Simulado de Direito</title>
+
+<style>
+:root {
+  --bg:#090a0c;
+  --panel:#111317;
+  --panel2:#171a20;
+  --gold:#d7b56d;
+  --gold2:#f2d99b;
+  --muted:#a6a6a6;
+  --line:#373027;
+  --green:#2ecc71;
+  --red:#ff5b63;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:radial-gradient(ellipse at 80% 0%,#302515 0,transparent 36%),linear-gradient(145deg,#08090b,#101116 55%,#08090b);
+  color:#f5f1e8;
+  font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+  min-height:100vh;
+}
+
+header {
+  max-width:1200px;
+  margin:auto;
+  padding:28px 24px 12px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.seal {
+  width:48px;
+  height:48px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  font-size:24px;
+  box-shadow:0 0 25px #d7b56d22;
+}
+
+.brand small {
+  display:block;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:10px;
+}
+
+.brand strong {
+  font-family:Georgia,serif;
+  font-size:21px;
+  letter-spacing:1px;
+}
+
+.header-tag {
+  font-size:11px;
+  color:var(--gold);
+  border:1px solid #6f5934;
+  padding:8px 12px;
+  border-radius:30px;
+  letter-spacing:1.5px;
+}
+
+main {
+  max-width:1200px;
+  margin:auto;
+  padding:22px 24px 60px;
+}
+
+.hero {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:26px;
+  align-items:center;
+  padding:34px 0 26px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:11px;
+  text-transform:uppercase;
+}
+
+h1 {
+  font:clamp(36px,5vw,62px)/1.03 Georgia,serif;
+  margin:13px 0 16px;
+  max-width:700px;
+}
+
+h1 em {
+  font-style:normal;
+  color:var(--gold2);
+}
+
+.hero p {
+  color:#bcb8af;
+  line-height:1.7;
+  max-width:630px;
+  margin:0;
+}
+
+.justice {
+  height:255px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.justice:before {
+  content:"";
+  position:absolute;
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  background:#d7b56d12;
+  filter:blur(35px);
+}
+
+.justice svg {
+  height:250px;
+  max-width:100%;
+  filter:drop-shadow(0 10px 22px #000);
+}
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:10px 0 25px;
+}
+
+.stat {
+  background:linear-gradient(135deg,#17191d,#101115);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 18px;
+}
+
+.stat b {
+  font:26px Georgia,serif;
+  color:var(--gold2);
+  display:block;
+}
+
+.stat span {
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.layout {
+  display:grid;
+  grid-template-columns:260px 1fr;
+  gap:18px;
+  align-items:start;
+}
+
+.sidebar,.quiz {
+  background:linear-gradient(145deg,#15171c,#101216);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+
+.sidebar {
+  padding:20px;
+  position:sticky;
+  top:15px;
+}
+
+.side-title {
+  font:19px Georgia,serif;
+  color:var(--gold2);
+  margin-bottom:15px;
+}
+
+.progress-track {
+  height:7px;
+  background:#2a2c30;
+  border-radius:9px;
+  overflow:hidden;
+  margin:10px 0 7px;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#9f7837,var(--gold2));
+  transition:.3s;
+}
+
+.progress-label {
+  font-size:12px;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+}
+
+.pills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:18px 0;
+}
+
+.pill {
+  border:1px solid #45403a;
+  border-radius:8px;
+  padding:6px 9px;
+  font-size:11px;
+  color:#c8c2b7;
+}
+
+.pill.active {
+  border-color:var(--gold);
+  color:var(--gold2);
+  background:#d7b56d12;
+}
+
+.btn {
+  border:1px solid var(--gold);
+  background:linear-gradient(135deg,#d9b66c,#a77c37);
+  color:#17120a;
+  font-weight:750;
+  padding:12px 15px;
+  border-radius:10px;
+  cursor:pointer;
+  transition:.2s;
+  font-size:13px;
+}
+
+.btn:hover {
+  transform:translateY(-2px);
+  filter:brightness(1.1);
+}
+
+.btn.secondary {
+  background:transparent;
+  color:var(--gold2);
+  border-color:#705a37;
+}
+
+.btn.full {
+  width:100%;
+  margin-top:8px;
+}
+
+.sidebar-note {
+  color:#8f8c86;
+  font-size:11px;
+  line-height:1.6;
+  margin-top:17px;
+}
+
+.quiz {
+  padding:26px;
+  min-height:440px;
+}
+
+.quiz-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.q-number {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.difficulty {
+  font-size:10px;
+  border:1px solid #55452b;
+  color:var(--gold2);
+  padding:6px 9px;
+  border-radius:30px;
+}
+
+h2 {
+  font:clamp(21px,3vw,29px)/1.35 Georgia,serif;
+  margin:0 0 23px;
+}
+
+.options {
+  display:grid;
+  gap:10px;
+}
+
+.option {
+  width:100%;
+  text-align:left;
+  background:#1a1d23;
+  border:1px solid #35383f;
+  color:#eee9df;
+  padding:15px 16px;
+  border-radius:11px;
+  cursor:pointer;
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  line-height:1.5;
+  transition:.18s;
+}
+
+.option:hover:not(:disabled) {
+  border-color:var(--gold);
+  background:#24231f;
+}
+
+.letter {
+  width:25px;
+  height:25px;
+  flex:0 0 25px;
+  border:1px solid #6b6253;
+  border-radius:7px;
+  display:grid;
+  place-items:center;
+  color:var(--gold2);
+  font-size:12px;
+  font-weight:700;
+}
+
+.option.correct {
+  border-color:var(--green);
+  background:#123323;
+}
+
+.option.correct .letter {
+  border-color:var(--green);
+  color:#8cf0b2;
+}
+
+.option.wrong {
+  border-color:var(--red);
+  background:#3a1b20;
+}
+
+.option.wrong .letter {
+  border-color:var(--red);
+  color:#ff9ba0;
+}
+
+.feedback {
+  display:none;
+  margin-top:18px;
+  border-radius:12px;
+  padding:15px 17px;
+  line-height:1.55;
+  font-size:13px;
+}
+
+.feedback.show {
+  display:block;
+}
+
+.feedback.good {
+  background:#102b1d;
+  border:1px solid #28774b;
+}
+
+.feedback.bad {
+  background:#32191d;
+  border:1px solid #873c43;
+}
+
+.feedback strong {
+  display:block;
+  margin-bottom:4px;
+}
+
+.controls {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:23px;
+  flex-wrap:wrap;
+}
+
+.controls .right {
+  display:flex;
+  gap:9px;
+}
+
+.result {
+  display:none;
+  text-align:center;
+  padding:30px 10px;
+}
+
+.result.show {
+  display:block;
+}
+
+.score {
+  font:64px Georgia,serif;
+  color:var(--gold2);
+  margin:12px;
+}
+
+.result p {
+  color:#c1bcb2;
+  line-height:1.7;
+}
+
+.review-list {
+  margin-top:22px;
+  text-align:left;
+  display:grid;
+  gap:9px;
+}
+
+.review-item {
+  padding:12px;
+  background:#1b1d22;
+  border-radius:9px;
+  border-left:3px solid var(--red);
+  font-size:12px;
+  color:#d8d2c8;
+}
+
+footer {
+  text-align:center;
+  color:#77736b;
+  font-size:11px;
+  padding:30px 10px 0;
+  letter-spacing:.5px;
+}
+
+@media(max-width:800px) {
+  .hero {
+    grid-template-columns:1fr;
+  }
+
+  .justice {
+    height:190px;
+  }
+
+  .justice svg {
+    height:190px;
+  }
+
+  .layout {
+    grid-template-columns:1fr;
+  }
+
+  .sidebar {
+    position:static;
+  }
+
+  .stats {
+    gap:8px;
+  }
+
+  .stat {
+    padding:12px;
+  }
+
+  .stat b {
+    font-size:22px;
+  }
+
+  .quiz {
+    padding:19px;
+  }
+
+  header {
+    padding:20px 18px;
+  }
+
+  main {
+    padding:16px 18px 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="seal">⚖</div>
+    <div>
+      <small>UNIPÊ • FACULDADE DE DIREITO</small>
+      <strong>LEX AUREA</strong>
+    </div>
+  </div>
+  <div class="header-tag">
+    PROFESSOR <strong style="color:#f2d99b">JOSÉ JR.</strong>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">UNIPÊ • CURSO DE DIREITO</div>
+
+    <div style="display:inline-block;margin-top:12px;padding:7px 13px;border:1px solid #8b6b38;border-radius:30px;color:#f2d99b;background:#d7b56d12;font-size:12px;letter-spacing:1.2px">
+      ✦ MATERIAL DE ESTUDO • PROF. JOSÉ JR. ✦
+    </div>
+
+    <h1>
+      Domine a lei.<br>
+      <em>Argumente com excelência.</em>
+    </h1>
+
+    <p>
+      Uma experiência de revisão do curso de Direito do UNIPÊ,
+      com destaque para o Professor José Jr. Treine com 50 questões
+      de múltipla escolha sobre expressões jurídicas em latim,
+      retórica, argumentação e o caso integrador. Responda,
+      confira o comentário e refaça o simulado em uma nova ordem.
+    </p>
+  </div>
+
+  <div class="justice" aria-label="Ilustração da Deusa da Justiça">
+    <svg viewBox="0 0 260 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="135" r="108" stroke="#b18a4b" stroke-opacity=".45"/>
+      <path d="M91 75 Q130 36 169 75 L160 94 Q130 78 100 94Z" fill="#c7a15e" stroke="#f0d89b" stroke-width="2"/>
+      <path d="M105 88 Q130 78 155 88 L151 125 Q130 139 109 125Z" fill="#b18a4b" stroke="#f0d89b" stroke-width="2"/>
+      <path d="M105 92 Q83 109 79 142 L68 204 Q130 225 192 204 L181 142 Q177 109 155 92" fill="#8c6938" stroke="#e4c27d" stroke-width="2"/>
+      <path d="M103 106 Q130 126 157 106 M93 142 Q130 165 167 142 M83 180 Q130 200 177 180" stroke="#f0d89b" stroke-opacity=".65" stroke-width="3"/>
+      <path d="M130 124 L130 35 M130 48 L72 48 M130 48 L188 48" stroke="#e4c27d" stroke-width="3"/>
+      <path d="M72 48 L72 79 M188 48 L188 79" stroke="#e4c27d" stroke-width="2"/>
+      <path d="M48 80 Q72 100 96 80 L91 111 Q72 126 53 111Z" stroke="#e4c27d" stroke-width="2" fill="#b18a4b" fill-opacity=".22"/>
+      <path d="M164 80 Q188 100 212 80 L207 111 Q188 126 169 111Z" stroke="#e4c27d" stroke-width="2" fill="#b18a4b" fill-opacity=".22"/>
+      <path d="M72 35 L72 48 M188 35 L188 48" stroke="#e4c27d" stroke-width="2"/>
+      <path d="M119 125 L141 125 L148 222 L112 222Z" fill="#c7a15e" stroke="#f0d89b" stroke-width="2"/>
+      <path d="M96 222 H164 L175 238 H85Z" fill="#8c6938" stroke="#e4c27d" stroke-width="2"/>
+      <path d="M130 130 L130 228" stroke="#f4dfad" stroke-opacity=".55" stroke-width="2"/>
+      <path d="M109 99 Q96 91 90 102 M151 99 Q164 91 170 102" stroke="#f0d89b" stroke-width="3"/>
+      <path d="M110 80 Q130 67 150 80" stroke="#f0d89b" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><b>50</b><span>Questões</span></div>
+  <div class="stat"><b>5</b><span>páginas analisadas</span></div>
+  <div class="stat"><b>∞</b><span>Novas tentativas</span></div>
+</div>
+
+<section class="layout">
+
+<aside class="sidebar">
+  <div class="side-title">Seu desempenho</div>
+
+  <div class="progress-label">
+    <span>Progresso</span>
+    <b id="progressText">0 / 50</b>
+  </div>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress"></div>
+  </div>
+
+  <div class="progress-label">
+    <span>Acertos</span>
+    <b id="hits">0</b>
+  </div>
+
+  <div class="pills">
+    <span class="pill active">Latim jurídico</span>
+    <span class="pill">Retórica</span>
+    <span class="pill">Argumentação</span>
+    <span class="pill">Caso prático</span>
+  </div>
+
+  <button class="btn full" id="shuffleBtn">
+    ↻ Nova ordem de questões
+  </button>
+
+  <button class="btn secondary full" id="restartBtn">
+    Reiniciar simulado
+  </button>
+
+  <div class="sidebar-note">
+    Dica: leia o enunciado com atenção. Depois de responder,
+    veja o comentário para fixar o conceito. A ordem das 50
+    questões e das alternativas é embaralhada automaticamente
+    a cada nova tentativa.
+  </div>
+</aside>
+
+<section class="quiz">
+
+  <div id="quizContent">
+    <div class="quiz-top">
+      <span class="q-number" id="qNumber">QUESTÃO 01 / 50</span>
+      <span class="difficulty">MÚLTIPLA ESCOLHA</span>
+    </div>
+
+    <h2 id="question">Carregando questão...</h2>
+
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <div class="controls">
+      <button class="btn secondary" id="prevBtn">← Anterior</button>
+
+      <div class="right">
+        <button class="btn secondary" id="skipBtn">Pular</button>
+        <button class="btn" id="nextBtn">Próxima →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result" id="result">
+    <div class="eyebrow">SIMULADO CONCLUÍDO</div>
+    <div class="score" id="score">0%</div>
+    <h2 id="resultTitle">Sua jornada continua.</h2>
+    <p id="resultText"></p>
+    <button class="btn" id="againBtn">Fazer outra tentativa ↻</button>
+    <div class="review-list" id="reviewList"></div>
+  </div>
+
+</section>
+</section>
+
+<footer>
+  UNIPÊ • FACULDADE DE DIREITO • PROFESSOR JOSÉ JR. • LEX AUREA
+</footer>
+
+</main>
+
+<script>
+const bank = [
+
+["O que significa a expressão latina “pacta sunt servanda”? ",
+["Os pactos devem ser cumpridos.","Ninguém pode se beneficiar da própria torpeza.","Estando assim as coisas.","Direito de postular em juízo."],0,
+"A expressão indica a força obrigatória dos pactos: os contratos devem ser cumpridos."],
+
+["“Rebus sic stantibus” está ligada à ideia de:",
+["Reprodução literal de um texto.","Manutenção do contrato enquanto relevantes as circunstâncias.","Decisão essencial do julgador.","Efeitos apenas entre as partes."],1,
+"No material, a expressão é relacionada à manutenção das circunstâncias relevantes."],
+
+["Qual expressão significa “desde então”, com efeitos retroativos?",
+["Ex nunc","Ex vi legis","Ex tunc","In limine"],2,
+"Ex tunc indica efeitos retroativos, isto é, desde então."],
+
+["“Ex nunc” significa:",
+["A partir de agora; efeitos prospectivos.","Desde o início, com retroatividade.","Contra a lei.","Em relação a todos."],0,
+"Ex nunc aponta para efeitos a partir de agora, prospectivos."],
+
+["Qual é o significado de “contra legem”?",
+["Por força da lei.","Contra a lei.","Entre as partes.","Em sentido amplo."],1,
+"Contra legem significa literalmente contra a lei."],
+
+["“Data venia” é usada como:",
+["Fórmula respeitosa de discordância.","Expressão de efeitos retroativos.","Indicação do juízo de origem.","Reprodução literal."],0,
+"Data venia equivale a “com a devida licença” e introduz discordância respeitosa."],
+
+["O que significa “erga omnes”?",
+["Entre as partes.","Por si mesmo.","Em relação a todos.","Aquém do pedido."],2,
+"Erga omnes significa que algo se dirige ou produz efeitos em relação a todos."],
+
+["“Inter partes” significa:",
+["Em relação a todos.","Entre as partes.","Além do pedido.","Desde o início."],1,
+"Inter partes delimita algo às partes envolvidas."],
+
+["Qual expressão significa “por força da lei”?",
+["Ex vi legis","Ex tunc","Ad hoc","A quo"],0,
+"Ex vi legis significa por força da lei."],
+
+["“In limine” significa:",
+["No final; definitivamente.","No início; preliminarmente.","Fora do pedido.","Em sentido estrito."],1,
+"In limine é usado para indicar algo examinado no início ou preliminarmente."],
+
+["Qual expressão indica reprodução literal, “nestas palavras”?",
+["In verbis","Per se","Bona fide","Sub judice"],0,
+"In verbis introduz as palavras exatas ou a reprodução literal."],
+
+["“Jus” corresponde a:",
+["Contrato.","Direito.","Tribunal de origem.","Boa-fé."],1,
+"Jus significa direito."],
+
+["O que significa “jus postulandi”?",
+["Direito de postular em juízo.","Razão essencial de decidir.","Amigo da Corte.","Direito em sentido amplo."],0,
+"Jus postulandi é o direito de postular em juízo."],
+
+["“Lato sensu” significa:",
+["Em sentido estrito.","Por si mesmo.","Em sentido amplo.","Desde então."],2,
+"Lato sensu corresponde a sentido amplo."],
+
+["“Stricto sensu” significa:",
+["Em sentido estrito.","Em sentido amplo.","Em relação a todos.","No início."],0,
+"Stricto sensu corresponde a sentido estrito."],
+
+["Qual expressão significa “por si mesmo”?",
+["Per se","A quo","Ad quem","Obiter dictum"],0,
+"Per se significa por si mesmo."],
+
+["“Ratio decidendi” é:",
+["Uma consideração acessória.","A razão essencial de decidir.","Uma fórmula de discordância.","O órgão para o qual se recorre."],1,
+"Ratio decidendi é a razão essencial que fundamenta a decisão."],
+
+["“Obiter dictum” significa:",
+["Razão essencial de decidir.","Consideração acessória ou dita de passagem.","Efeito prospectivo.","Pedido além do limite."],1,
+"Obiter dictum é uma consideração acessória, dita de passagem."],
+
+["Qual expressão significa “sem a qual não”?",
+["Sine qua non","Sub judice","Ultra petita","Bona fide"],0,
+"Sine qua non indica condição indispensável: sem a qual algo não ocorre."],
+
+["“Sub judice” significa:",
+["Sob julgamento.","Contra a lei.","De boa-fé.","A partir de agora."],0,
+"Sub judice indica matéria que está sob julgamento."],
+
+["A expressão “ultra petita” indica decisão:",
+["Aquém do pedido.","Fora do pedido.","Além do pedido.","Entre as partes."],2,
+"Ultra petita significa além do pedido formulado."],
+
+["“Extra petita” descreve decisão:",
+["Fora do pedido.","Além do pedido.","Aquém do pedido.","Desde então."],0,
+"Extra petita é aquilo que fica fora do pedido."],
+
+["“Citra petita” significa:",
+["Além do pedido.","Aquém do pedido.","Contra a lei.","Em relação a todos."],1,
+"Citra petita indica decisão aquém do pedido."],
+
+["Qual é o sentido de “bona fide”?",
+["De boa-fé.","Por força da lei.","Em sentido amplo.","Desde o início."],0,
+"Bona fide significa de boa-fé."],
+
+["“Ab initio” significa:",
+["Para esta finalidade.","Desde o início.","De onde vem o recurso.","Em relação a todos."],1,
+"Ab initio corresponde a desde o início."],
+
+["“Ad hoc” é algo feito:",
+["Para esta finalidade ou caso específico.","Para todos indistintamente.","Desde então.","Contra a lei."],0,
+"Ad hoc designa algo destinado a uma finalidade ou caso específico."],
+
+["“A quo” identifica:",
+["O órgão para o qual se recorre.","O órgão ou juízo de origem.","O participante amigo da Corte.","A razão essencial da decisão."],1,
+"A quo é o juízo ou órgão de origem."],
+
+["“Ad quem” identifica:",
+["O órgão de origem.","O órgão para o qual se recorre.","A parte contrária.","A decisão acessória."],1,
+"Ad quem é o órgão ou juízo para o qual se dirige o recurso."],
+
+["Quem é o “amicus curiae”?",
+["A parte que celebra o contrato.","Amigo da Corte que contribui com elementos relevantes ao julgamento, nas hipóteses admitidas.","O juiz de origem.","Quem postula sem advogado."],1,
+"O material descreve o amicus curiae como participante que oferece elementos relevantes ao julgamento, nas hipóteses admitidas."],
+
+["“Nemo auditur propriam turpitudinem allegans” expressa a ideia de que:",
+["Os pactos devem ser cumpridos.","Ninguém pode se beneficiar da própria torpeza.","A decisão vale para todos.","O contrato sempre produz efeitos retroativos."],1,
+"Essa máxima significa que ninguém pode alegar a própria torpeza para obter benefício."],
+
+["Qual par está corretamente associado?",
+["Ex nunc — efeitos retroativos.","Ex tunc — efeitos prospectivos.","Erga omnes — em relação a todos.","Inter partes — contra a lei."],2,
+"Erga omnes significa em relação a todos. Ex nunc e ex tunc estão invertidos nas outras alternativas."],
+
+["Qual par apresenta conceitos opostos quanto ao alcance?",
+["Lato sensu e stricto sensu.","Ex nunc e ex vi legis.","A quo e bona fide.","In verbis e jus."],0,
+"Lato sensu é sentido amplo; stricto sensu é sentido estrito."],
+
+["Qual expressão se relaciona diretamente com boa-fé?",
+["Bona fide","Contra legem","Ultra petita","Obiter dictum"],0,
+"Bona fide significa de boa-fé."],
+
+["No contexto jurídico, “in verbis” é apropriado para:",
+["Indicar que algo está sob julgamento.","Introduzir uma transcrição literal.","Indicar efeitos futuros.","Indicar o juízo destinatário do recurso."],1,
+"In verbis indica reprodução das palavras utilizadas."],
+
+["Qual alternativa diferencia corretamente “ratio decidendi” e “obiter dictum”?",
+["Ambas significam a razão essencial da decisão.","A primeira é a razão essencial; a segunda é consideração acessória.","A primeira é acessória; a segunda é o pedido principal.","Ambas indicam efeitos retroativos."],1,
+"O material distingue a razão essencial de decidir (ratio decidendi) da consideração acessória (obiter dictum)."],
+
+["Na retórica, o ethos está mais diretamente relacionado a:",
+["A credibilidade e a imagem de quem argumenta.","A emoção despertada no público.","A estrutura lógica do raciocínio.","A reprodução literal da lei."],0,
+"Ethos diz respeito à credibilidade do orador e à confiança que transmite."],
+
+["Na retórica, pathos corresponde ao apelo:",
+["À autoridade formal do juízo.","À emoção do público.","À coerência lógica do argumento.","À literalidade do texto."],1,
+"Pathos é o recurso retórico ligado às emoções e à disposição do público."],
+
+["O logos está relacionado principalmente:",
+["À aparência do advogado.","À emoção do auditório.","À lógica, às razões e à estrutura do argumento.","À boa-fé contratual."],2,
+"Logos é a dimensão racional: argumentos, evidências e encadeamento lógico."],
+
+["Um advogado constrói ethos principalmente quando:",
+["Apresenta argumentos coerentes e demonstra credibilidade e domínio do tema.","Ataca pessoalmente o adversário.","Abandona a racionalidade para emocionar.","Faz afirmações sem justificativa."],0,
+"Ethos se constrói pela credibilidade, postura e demonstração de domínio."],
+
+["Como utilizar pathos sem abandonar a racionalidade?",
+["Substituindo provas por ataques pessoais.","Usando emoção de forma pertinente, sem abrir mão de razões e fundamentos.","Evitando qualquer conexão com o público.","Exagerando fatos para provocar medo."],1,
+"O apelo emocional pode aproximar o argumento do público, mas não deve substituir a fundamentação racional."],
+
+["Se um advogado ataca pessoalmente o adversário, qual falácia pode estar presente?",
+["Ad hominem.","Sine qua non.","Erga omnes.","Ratio decidendi."],0,
+"O ataque pessoal desloca a discussão do argumento para a pessoa: é a falácia ad hominem."],
+
+["No caso integrador, João defende a manutenção do contrato com base em “pacta sunt servanda”. Qual é sua tese?",
+["O contrato deve ser mantido porque os pactos devem ser cumpridos.","O contrato deve ser encerrado por qualquer mudança.","O contrato só vale para terceiros.","O pedido deve ser ampliado."],0,
+"João invoca a força obrigatória dos pactos para sustentar a manutenção do contrato."],
+
+["Pedro invoca “rebus sic stantibus”. Qual ideia sustenta?",
+["A reprodução literal do contrato.","A manutenção do contrato mesmo que tudo mude.","A possibilidade de considerar alteração extraordinária das circunstâncias relevantes.","A decisão além do pedido."],2,
+"No cenário descrito, Pedro invoca a ideia ligada à alteração das circunstâncias relevantes."],
+
+["No caso integrador, “rebus sic stantibus” aparece como argumento relacionado:",
+["À literalidade de uma citação.","À manutenção do contrato diante das circunstâncias relevantes, consideradas em sua continuidade.","À competência do juízo ad quem.","À decisão aquém do pedido."],1,
+"A expressão é ligada à ideia de que a manutenção do pacto considera a permanência das circunstâncias relevantes."],
+
+["Em uma argumentação jurídica equilibrada, o logos pode ser identificado:",
+["No encadeamento lógico que conecta fatos, fundamentos e conclusão.","Somente no tom de voz do advogado.","No ataque pessoal ao oponente.","Na emoção isolada, sem razões."],0,
+"Logos aparece na estrutura racional e na conexão entre premissas e conclusão."],
+
+["Qual estratégia combina melhor ethos, pathos e logos?",
+["Credibilidade, conexão emocional pertinente e raciocínio fundamentado.","Ataque pessoal, exagero emocional e ausência de provas.","Somente autoridade, sem explicação.","Emoção no lugar de toda fundamentação."],0,
+"Os três recursos podem atuar em conjunto: credibilidade, emoção pertinente e lógica."],
+
+["Um advogado cita literalmente um trecho de uma decisão. Qual expressão pode introduzir a transcrição?",
+["In verbis","Ex nunc","A quo","Ad hoc"],0,
+"In verbis sinaliza que as palavras serão reproduzidas literalmente."],
+
+["Uma decisão está sendo examinada pelo tribunal. Qual expressão pode indicar que a matéria está sob julgamento?",
+["Sub judice","Bona fide","Per se","Ex vi legis"],0,
+"Sub judice significa sob julgamento."],
+
+["Uma norma produz efeitos a partir de sua entrada em vigor, sem retroagir, segundo a terminologia do material. Qual expressão corresponde?",
+["Ex tunc","Ex nunc","Ab initio","Citra petita"],1,
+"Ex nunc descreve efeitos prospectivos, a partir de agora."],
+
+["Em um recurso, o juízo que proferiu a decisão recorrida é o:",
+["Ad quem","A quo","Amicus curiae","Obiter dictum"],1,
+"A quo identifica o órgão ou juízo de origem; ad quem é o destinatário do recurso."]
+
+];
+
+let order=[],index=0,answers={},locked=false,presented=[];
+
+const $=id=>document.getElementById(id);
+
+function shuffle(a) {
+  let x=[...a];
+
+  for(let i=x.length-1;i>0;i--) {
+    let j=Math.floor(Math.random()*(i+1));
+    [x[i],x[j]]=[x[j],x[i]];
+  }
+
+  return x;
+}
+
+function start() {
+  order=shuffle(bank.map((_,i)=>i));
+
+  presented=order.map(bi=>{
+    const q=bank[bi];
+
+    const shuffled=shuffle(
+      q[1].map((text,i)=>({
+        text,
+        correct:i===q[2]
+      }))
+    );
+
+    return {
+      options:shuffled.map(x=>x.text),
+      correct:shuffled.findIndex(x=>x.correct)
+    };
+  });
+
+  index=0;
+  answers={};
+
+  $("quizContent").style.display="block";
+  $("result").classList.remove("show");
+
+  render();
+}
+
+function render() {
+  locked=answers[index]!==undefined;
+
+  let q=bank[order[index]];
+  let view=presented[index];
+
+  $("qNumber").textContent=
+    `QUESTÃO ${String(index+1).padStart(2,"0")} / 50`;
+
+  $("question").textContent=q[0];
+  $("options").innerHTML="";
+
+  view.options.forEach((opt,i)=>{
+    let b=document.createElement("button");
+
+    b.className="option";
+
+    b.innerHTML=`
+      <span class="letter">${"ABCD"[i]}</span>
+      <span>${opt}</span>
+    `;
+
+    b.disabled=locked;
+    b.onclick=()=>answer(i);
+
+    $("options").appendChild(b);
+  });
+
+  $("feedback").className="feedback";
+  $("feedback").innerHTML="";
+
+  if(locked) showFeedback();
+
+  $("prevBtn").disabled=index===0;
+  $("prevBtn").style.opacity=index===0?".4":"1";
+
+  $("nextBtn").textContent=
+    index===49?"Ver resultado →":"Próxima →";
+
+  $("progressText").textContent=
+    `${Object.keys(answers).length} / 50`;
+
+  $("progress").style.width=
+    (Object.keys(answers).length/50*100)+"%";
+
+  $("hits").textContent=
+    Object.keys(answers).filter(
+      k=>answers[k]===presented[k].correct
+    ).length;
+}
+
+function answer(i) {
+  if(locked)return;
+
+  answers[index]=i;
+  locked=true;
+
+  showFeedback();
+
+  $("options").querySelectorAll("button").forEach((b,j)=>{
+    b.disabled=true;
+
+    if(j===presented[index].correct) {
+      b.classList.add("correct");
+    } else if(j===i) {
+      b.classList.add("wrong");
+    }
+  });
+
+  $("progressText").textContent=
+    `${Object.keys(answers).length} / 50`;
+
+  $("progress").style.width=
+    (Object.keys(answers).length/50*100)+"%";
+
+  $("hits").textContent=
+    Object.keys(answers).filter(
+      k=>answers[k]===presented[k].correct
+    ).length;
+}
+
+function showFeedback() {
+  let q=bank[order[index]];
+  let correct=presented[index].correct;
+  let ok=answers[index]===correct;
+
+  let f=$("feedback");
+
+  f.className="feedback show "+(ok?"good":"bad");
+
+  f.innerHTML=`
+    <strong>
+      ${ok
+        ?"✓ Resposta correta!"
+        :"✕ Não foi dessa vez. Resposta correta: "+"ABCD"[correct]
+      }
+    </strong>
+    ${q[3]}
+  `;
+}
+
+function next() {
+  if(index<49) {
+    index++;
+    render();
+  } else {
+    finish();
+  }
+}
+
+function finish() {
+  let hit=Object.keys(answers).filter(
+    k=>answers[k]===presented[k].correct
+  ).length;
+
+  let pct=Math.round(hit/50*100);
+
+  $("quizContent").style.display="none";
+  $("result").classList.add("show");
+
+  $("score").textContent=pct+"%";
+
+  $("resultTitle").textContent=
+    pct>=80
+      ?"Excelente domínio!"
+      :pct>=60
+        ?"Bom caminho — continue praticando."
+        :"A prática vai fortalecer sua base.";
+
+  $("resultText").textContent=
+    `Você acertou ${hit} de 50 questões e errou ${50-hit}. Revise os pontos abaixo e faça uma nova tentativa para consolidar o conteúdo.`;
+
+  $("reviewList").innerHTML="";
+
+  order.forEach((bi,k)=>{
+    if(answers[k]!==presented[k].correct) {
+      let d=document.createElement("div");
+
+      d.className="review-item";
+
+      d.innerHTML=`
+        <b>Questão ${k+1}:</b> ${bank[bi][0]}
+        <br>
+        <span style="color:#8de3ad">
+          Correta: ${"ABCD"[presented[k].correct]} —
+          ${presented[k].options[presented[k].correct]}
+        </span>
+      `;
+
+      $("reviewList").appendChild(d);
+    }
+  });
+
+  if(!$("reviewList").children.length) {
+    $("reviewList").innerHTML=`
+      <div class="review-item" style="border-color:#2ecc71">
+        Perfeito! Você acertou todas as questões.
+      </div>
+    `;
+  }
+}
+
+$("nextBtn").onclick=next;
+
+$("prevBtn").onclick=()=>{
+  if(index>0) {
+    index--;
+    render();
+  }
+};
+
+$("skipBtn").onclick=next;
+$("shuffleBtn").onclick=start;
+$("restartBtn").onclick=start;
+$("againBtn").onclick=start;
+
+start();
+</script>
+
+</body>
+</html>
